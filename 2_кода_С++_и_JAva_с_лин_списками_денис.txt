@@ -1,0 +1,211 @@
+Первый код на С++:                                               Пояснение:
+
+#include <iostream>                включаем модуль полного вывода овтета 
+using namespace std;              чтобы каждый раз не писать std
+
+class Node {                                 класс узла списка
+public:
+    int data;                                  хранит значение
+    Node *next;
+
+    Node(int data) {                   инициализирует data b next = null 
+        this->data = data;
+        this->next = NULL;
+    }
+};
+class LinkedList {                               класс списка с приватным указателем голова на перый эллемент 
+    Node *head;
+public:
+    LinkedList() {               где создаем cписок
+        head = NULL;                     задается пустой список 
+    }
+   void insertAtHead(int value) {             каждый новый узел вставляется в начало
+        Node *newNode = new Node(value);         создает узел с этим значением 
+        newNode->next = head;                                 новый узел указывает на предедущее начало 
+        head = newNode;                                 инициализация с начала 
+    }
+ void printList() {                                    печать 
+        Node *cur = head;               инициализация с начала        
+        while (cur != NULL) {              пока не дошли до конца списка 
+            cout << cur->data << " ";      ввод переменной 
+            cur = cur->next;                     переход к след узлу
+        }
+        cout << endl;                          перевод строки 
+    }
+};
+int main() {                               начало
+    LinkedList list;                        создаем список 
+    list.insertAtHead(3);                    сортировка от меньшего к большему
+    list.insertAtHead(5);
+    list.insertAtHead(7);
+    list.printList();                      выводим список 
+    return 0;                          завершение программы
+}                                        вывод будет 7 5 3 тк вставка в начало списка
+
+
+
+
+Код с линейным списком 2 на С++:         Объяснение:
+
+#include <iostream>          включаем модуль полного вывода овтета 
+using namespace std;          чтобы каждый раз не писать std
+
+struct Node {                        класс узла списка
+    int data;                              хранит значение
+    Node *next;                           тип зранимого значения
+};
+
+Node *head = NULL;                    переменная показывающая начало списка
+
+void insertAtEnd(int value) {                      вставка в конец списка 
+    Node *newNode = new Node();          выделяем память 
+    newNode->data = value;                        выполняем 
+    newNode->next = NULL;                 
+
+    if (head == NULL) {
+        head = newNode;                            если список пуст делаем новый 
+    } else {                                          иначе
+        Node *temp = head;                         начинаем с головы
+        while (temp->next != NULL) {     переходим к послежнему узлу
+            temp = temp->next;
+        }
+        temp->next = newNode;         старый последниц узел указывает на новый 
+    }
+}
+
+void deleteByValue(int value) {                            удаление узла с заданными значениями
+    Node *temp = head;
+    Node *prev = NULL;                                              вводим второй указатель
+    if (temp != NULL && temp->data == value) {          если узел содержит значение то перекидываем начало списка и 
+        head = temp->next; 
+        delete temp;                удаляем узел
+        return;
+    }
+    while (temp != NULL && temp->data != value) {            если нету нужного значения то пропускаем
+        prev = temp;
+        temp = temp->next;
+    }
+    if (temp == NULL) return;                  возвращаемся к след узлу для проверки удаляя этот
+    prev->next = temp->next;
+    delete temp;
+}
+
+void display() {                                     выводим значений списка
+    Node *temp = head;
+    while (temp != NULL) {
+        cout << temp->data << " ";
+        temp = temp->next;
+    }
+    cout << endl;
+}
+
+int main() {                                      тестирование кода
+    insertAtEnd(10);                         вставляем ва список 10
+    insertAtEnd(20);                         вставляем ва список 20
+    insertAtEnd(30);                         вставляем ва список 30
+    display();                                     вывод будет  10 20 30
+    deleteByValue(20);                    убираем из списка 20
+    display();       повторяем вывод он будет 10 30
+    return 0;
+}
+
+
+
+1й код Java с лин списком:                  Объяснение:
+
+
+public class ReverseLinkedList {  новая программа 
+    Node head;     первый блок пустой 
+
+    static class Node {  вложенный блок
+        int data;        числовое значение
+        Node next;        указатель на следующий блок 
+        Node(int d) {      создаем блок 
+            data = d;
+            next = null;
+        }
+    }
+
+    Node reverse(Node node) {   переворачиваем список начиная с головы
+        Node prev = null;        переменная для переменнутой части
+        Node curr = node;         текущий блок с которым работаем
+        Node next = null;       временная переменная для сохранения в памяти следующего блока
+        while (curr != null) {   пока в текущем блоке
+            next = curr.next;      кладем в память слеующий блок итераций 
+            curr.next = prev;    переадресуем блок в обратное направление 
+            prev = curr;      текущий блок стал частью перевернутой части
+            curr = next;       идем дальше
+        }
+        return prev;         по завершении назначаем новую голову
+    }
+
+    void printList(Node node) {    блок печати всех блоков с пробелами 
+        while (node != null) {
+            System.out.print(node.data + " ");
+            node = node.next;
+        }
+        System.out.println();
+    }
+
+    public static void main(String[] args) {
+        ReverseLinkedList list = new ReverseLinkedList(); создаем пустой список 
+        list.head = new Node(1);                          добавляем 1 в него
+        list.head.next = new Node(2);                     добавляем 2 в него
+        list.head.next.next = new Node(3);                добавляем 3 в него
+        list.head.next.next.next = new Node(4);           добавляем 4 в него
+
+        list.head = list.reverse(list.head);
+        list.printList(list.head);  выводятся числа  4 3 2 1
+    }
+}
+
+
+
+2й пример на Java:                                Объяснение:
+
+
+public class RecursiveDelete {           функция 
+    Node head;                           первый блок пустой 
+
+    static class Node {                  вложенный блок
+        int data;                        числовое значение
+        Node next;                       указатель на следующий блок 
+        Node(int d) {                    создаем блок
+            data = d;
+            next = null;
+        }
+    }
+
+    Node deleteRec(Node head, int key) { функция удаляет первый блок с искомым значением (key)
+        if (head == null) return null;  если список пуст возвращаем null
+        if (head.data == key) { если первый блок содержит нужное число то удаляем его возвращая второй блок в очереди и ставим ее новой головой  
+            return head.next;
+        }
+        head.next = deleteRec(head.next, key);   удаляем key из оставшейся части списка для следующего блока
+        return head;   возвращаем измененный список начиная с этого блока
+    }
+
+    void printList(Node head) { создаем новую функцию
+        Node cur = head;
+        while (cur != null) {  пока список не закончился
+            System.out.print(cur.data + " "); печатаем число из текущего блока
+            cur = cur.next;   передвигаемся дальше
+        }
+        System.out.println();    печатаем число текущее из блока 
+    }
+
+    public static void main(String[] args) {         
+        RecursiveDelete list = new RecursiveDelete();      создаем пустой список 
+        list.head = new Node(1);                          добавляем  в список 1
+        list.head.next = new Node(2);                     добавляем  в список 2
+        list.head.next.next = new Node(3);                добавляем  в список 3
+        list.head.next.next.next = new Node(4);           добавляем  в список 4
+
+        list.head = list.deleteRec(list.head, 3);         ищем число 3 в блоке и убираем его 
+        list.printList(list.head);  вывод будет 1 2 4
+    }
+}
+
+
+
+
